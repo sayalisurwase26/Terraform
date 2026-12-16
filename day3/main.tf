@@ -36,8 +36,8 @@ resource "aws_security_group" "sg"{
 }
 
 resource "aws_instance" "ec2" {
-      ami = "var.ami"
-      instance_type = "var.aws_instance_type"
+      ami = var.ami
+      instance_type = var.aws_instance_type
       key_name = "aws"
       vpc_security_group_ids = [data.aws_vpc.default.id]
       tags = {
