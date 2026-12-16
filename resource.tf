@@ -10,7 +10,7 @@ resource "aws_instance" "ec2"{
 
 
 
-resouce "s3_bucket" "s3" {
+resouce "aws_s3_bucket" "s3" {
         bucket = "sayaliclood.space"
         tag {
             Name = "sayaliclood.space"
