@@ -28,7 +28,7 @@ resource "aws_security_group" "sg"{
 
      }
 
-     tags {
+     tags = {
         Name ="my_sg"
      }
  
@@ -40,7 +40,7 @@ resource "aws_instance" "ec2" {
       instance_type = "var.aws_instance_type"
       key_name = "aws"
       vpc_security_group_ids = [data.aws_vpc.default.id]
-      tag {
+      tags = {
         Name = "my-server"
       }
 
