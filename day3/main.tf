@@ -4,8 +4,8 @@ data "aws_vpc" "default" {
 }
 
 resource "aws_security_group" "sg" {
-  name        = "my_sg"
-  description = "my_sg"
+  name        = "sg_my2"
+  description = "sg_my2"
   vpc_id      = data.aws_vpc.default.id
 
   ingress {
@@ -30,7 +30,7 @@ resource "aws_security_group" "sg" {
   }
 
   tags = {
-    Name = "my_sg"
+    Name = "sg_my2"
   }
 }
 
