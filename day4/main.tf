@@ -119,7 +119,7 @@ resource "aws_security_group" "sg" {
   }
 
    tags = {
-     name = "my_sg"
+     Name = "my_sg"
    }
 
 
@@ -136,7 +136,7 @@ resource "aws_instance" "public_instance" {
     vpc_security_group_ids = [aws_security_group.sg.id]
     user_data = file("./user_data.sh")
     tags = {
-      name ="public_instance"
+      Name ="public_instance"
     }
     root_block_device {
       volume_size = 8
@@ -158,7 +158,7 @@ resource "aws_instance" "private_instance" {
     depends_on = [ aws_instance.public_instance.id ]
     user_data = file("./user_data.sh")
     tags = {
-      name ="private_instance"
+      Name ="private_instance"
     }
     root_block_device {
       volume_size = 8
