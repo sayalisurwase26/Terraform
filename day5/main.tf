@@ -1,0 +1,71 @@
+data "aws_vpc" "default" {
+    default = true
+  
+}
+
+resource "aws_lb_target_group" "tg" {
+    name = "tg"
+    port = 80
+    protocol = "HTTP"
+    vpc_id =  data.aws_vpc.default.id
+    health_check {
+      path = "/"
+    }
+  
+}
+
+
+resource "aws_security_group" "my_sg" {
+    name = "my_sg"
+    description = "my_sg"
+    vpc_id = data.aws_vpc.default.id  
+}
+
+resource "aws_lb" "alb" {
+    load_balancer_type = "application"
+    internal = false
+    security_groups = ["aws_security_groups.my_sg.id"]
+    subnets = [ "subnet-034c07aeed30e0581,subnet-0c904078bf0803d10" ]
+    tags = {
+      Name = "alb"
+    }
+  
+}
+
+resource "aws_lb_listener" "lb_listener" {
+    port = 80
+    protocol = "HTTP"
+    load_balancer_arn = aws_lb.alb.arn.id
+    default_action {
+        type = "forward"
+      target_group_arn = aws_lb_target_group.tg.arn.id
+    }
+  
+}
+
+resource "aws_launch_template" "lt" {
+    name_prefix = "webtemplate"
+    image_id = "ami-0b536f690ea18620e"
+    key_name = "aws"
+    instance_type = "t3-micro"
+    vpc_security_group_ids = [ "aws_security_group.my_sg.id" ]
+    user_data = filebase64("./user_data.sh")
+
+}
+
+resource "aws_autoscaling_group" "asg" {
+    name = "asg"
+    desired_capacity = 2
+    min_size = 1
+    max_size = 5
+    health_check_type = "ELB"
+    target_group_arns = [ aws_lb_target_group.tg.arn.id ]
+    vpc_zone_identifier = [ "subnet-034c07aeed30e0581,subnet-0c904078bf0803d10" ]
+
+
+    launch_template {
+      id = aws_launch_template.lt.id
+      version = "$Latest"
+    }
+  
+}
